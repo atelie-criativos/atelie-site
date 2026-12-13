@@ -636,12 +636,15 @@
 
     .preview-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(6, 1fr);
       gap: 24px;
       margin-bottom: 56px;
     }
 
+    .preview-card.wide { grid-column: span 3; }
+
     .preview-card {
+      grid-column: span 2;
       border: 2px solid var(--ink);
       background: var(--surface);
       display: flex;
@@ -649,24 +652,62 @@
     }
 
     .preview-slot {
-      aspect-ratio: 4 / 3;
-      background: #ECEAE4;
+      aspect-ratio: 3 / 4;
+      background: #EAE7DF;
       border-bottom: 2px solid var(--ink);
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 20px;
-      text-align: center;
+      padding: 18px;
       position: relative;
       overflow: hidden;
+      cursor: zoom-in;
     }
 
     .preview-slot img {
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.16);
+      border: 1px solid rgba(0, 0, 0, 0.12);
+      transition: transform 0.2s ease;
+    }
+
+    .preview-slot:hover img {
+      transform: scale(1.03);
+    }
+
+    .zoom-hint {
+      position: absolute;
+      bottom: 10px;
+      right: 10px;
+      background: rgba(10, 10, 10, 0.86);
+      color: var(--yellow);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 4px 8px;
+      pointer-events: none;
+    }
+
+    /* Cartões largos (causo e checklist), área quadrada 1:1 */
+    .preview-slot.sem-moldura {
+      background: #fff;
+      padding: 0;
+    }
+    .preview-slot.sem-moldura img {
       width: 100%;
       height: 100%;
-      object-fit: cover;
-      position: absolute;
-      inset: 0;
+      box-shadow: none;
+      border: 0;
+    }
+
+    .preview-card.wide .preview-slot {
+      aspect-ratio: 1 / 1;
     }
 
     .preview-body {
@@ -1184,6 +1225,10 @@
       .preview-grid {
         grid-template-columns: 1fr;
       }
+      .preview-card,
+      .preview-card.wide {
+        grid-column: auto;
+      }
       .price-card.featured {
         transform: none;
       }
@@ -1523,28 +1568,50 @@
   <!-- ============================================================
        5. POR DENTRO DAS PÁGINAS + MATERIAL COMPLEMENTAR EM VÍDEO
        ============================================================ -->
-  <section class="inside">
+  <section id="paginas" class="inside">
     <div class="wrap">
-      <span class="tag" style="color: var(--muted);">Projeto gráfico pensado para quem vai usar na prática</span>
+      <span class="tag" style="color: var(--muted);">Espie o miolo real · Clique em qualquer página para ampliar</span>
       <h2 class="display">Nada de paredão de texto chato. É manual ilustrado de combate.</h2>
-      <p class="inside-lead">O livro foi diagramado em papel creme Pólen/Avena 80g (que não cansa a vista) com esquemas visuais claros, causos reais de canteiro e resumos diretos ao ponto.</p>
+      <p class="inside-lead">Diagramado em papel creme Pólen/Avena 80g (que não cansa a vista), com aberturas de módulo diretas, linguagem sem enrolação e ilustrações técnicas que traduzem a obra de primeira.</p>
 
       <div class="preview-grid">
         <div class="preview-card">
-          <!-- Substitua pelo print de uma página ilustrada -->
-          <div class="preview-slot" data-picture-slot="miolo-ilustracoes">
-            <span class="tag" style="color: var(--muted);">[Inserir prévia das ilustrações internas]</span>
+          <div class="preview-slot" data-zoom-src="imagens/tem-cabimento-abertura-modulo.jpg" data-zoom-alt="Abertura de módulo do livro Tem cabimento?: Tudo que você precisa saber antes de assinar qualquer coisa">
+            <img src="imagens/tem-cabimento-abertura-modulo.jpg" alt="Abertura de módulo do livro Tem cabimento?: Tudo que você precisa saber antes de assinar qualquer coisa" loading="lazy">
+            <span class="zoom-hint">Ampliar +</span>
           </div>
           <div class="preview-body">
-            <h3>Ilustrações Didáticas</h3>
-            <p>Desenhos técnicos claros que mostram o certo e o errado antes que a gambiarra vire alvenaria.</p>
+            <h3>Abertura de Cada Módulo</h3>
+            <p>Antes de entrar na técnica, cada módulo alinha exatamente o que está em jogo para o seu bolso e para a sua obra.</p>
           </div>
         </div>
 
         <div class="preview-card">
-          <!-- Substitua pelo print do box "Causo do Canteiro" -->
-          <div class="preview-slot" data-picture-slot="miolo-causo">
-            <span class="tag" style="color: var(--muted);">[Inserir prévia do bloco Causo do Canteiro]</span>
+          <div class="preview-slot" data-zoom-src="imagens/tem-cabimento-capitulo-01.jpg" data-zoom-alt="Página 22 do livro: início do Capítulo 01, Cadê o Dinheiro? Como Não se Enforcar no Financiamento">
+            <img src="imagens/tem-cabimento-capitulo-01.jpg" alt="Página 22 do livro: início do Capítulo 01, Cadê o Dinheiro? Como Não se Enforcar no Financiamento" loading="lazy">
+            <span class="zoom-hint">Ampliar +</span>
+          </div>
+          <div class="preview-body">
+            <h3>Capítulos Direto ao Ponto</h3>
+            <p>Papo reto, sem juridiquês nem academiquês, com hierarquia visual clara para você consultar rápido no dia a dia.</p>
+          </div>
+        </div>
+
+        <div class="preview-card">
+          <div class="preview-slot" data-zoom-src="imagens/tem-cabimento-ilustracoes.jpg" data-zoom-alt="Página 23 do livro com ilustrações isométricas das modalidades de financiamento">
+            <img src="imagens/tem-cabimento-ilustracoes.jpg" alt="Página 23 do livro com ilustrações isométricas das modalidades de financiamento" loading="lazy">
+            <span class="zoom-hint">Ampliar +</span>
+          </div>
+          <div class="preview-body">
+            <h3>Ilustrações Didáticas</h3>
+            <p>Esquemas visuais e desenhos técnicos que mostram o certo e o errado antes que o improviso vire dor de cabeça.</p>
+          </div>
+        </div>
+
+        <div class="preview-card wide">
+          <div class="preview-slot sem-moldura" data-zoom-src="imagens/tem-cabimento-causo-canteiro.jpg" data-zoom-alt="Causo do Canteiro: O Doutor Faísca, sobre a fiação do chuveiro ligada direto no disjuntor geral">
+            <img src="imagens/tem-cabimento-causo-canteiro.jpg" alt="Causo do Canteiro: O Doutor Faísca, sobre a fiação do chuveiro ligada direto no disjuntor geral" loading="lazy">
+            <span class="zoom-hint">Ampliar +</span>
           </div>
           <div class="preview-body">
             <h3>Causos do Canteiro</h3>
@@ -1552,13 +1619,13 @@
           </div>
         </div>
 
-        <div class="preview-card">
-          <!-- Substitua pelo print do Anexo 20.1 / Dicionário -->
-          <div class="preview-slot" data-picture-slot="miolo-anexo">
-            <span class="tag" style="color: var(--muted);">[Inserir prévia do Anexo de Presepadas]</span>
+        <div class="preview-card wide">
+          <div class="preview-slot" data-zoom-src="imagens/tem-cabimento-checklist-cap13.jpg" data-zoom-alt="Checklist do Capítulo 13: antes de comprar as esquadrias">
+            <img src="imagens/tem-cabimento-checklist-cap13.jpg" alt="Checklist do Capítulo 13: antes de comprar as esquadrias" loading="lazy">
+            <span class="zoom-hint">Ampliar +</span>
           </div>
           <div class="preview-body">
-            <h3>Dicionário de Presepadas</h3>
+            <h3>Checklists Objetivos</h3>
             <p>Listas objetivas do que exigir e do que proibir sumariamente em cada fase da sua construção ou reforma.</p>
           </div>
         </div>
