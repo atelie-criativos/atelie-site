@@ -119,21 +119,40 @@
       painel.style.zIndex = String(10 + i);
       var prox = lista[i + 1];
       if (!prox || painel === mosaico || painel.getAttribute('data-panel') === 'livre') return;
-      // No celular, seções mais altas que a tela não ficam presas (o "pin" de seção alta dá tranco no toque); rolam normalmente.
-      if (cel && painel.offsetHeight > window.innerHeight * 1.2) return;
       var alta = function () { return painel.offsetHeight > window.innerHeight; };
-      pinST[i] = ScrollTrigger.create({
-        trigger: painel,
-        start: function () { return alta() ? 'bottom bottom' : 'top top'; },
-        endTrigger: prox, end: 'top top',
-        pin: true, pinSpacing: false, invalidateOnRefresh: true, refreshPriority: -2 * i
-      });
+      // No celular, seções altas usam "sticky" nativo (rolagem suave, sem tranco do pin com position:fixed):
+      // ficam grudadas quando o fim delas chega ao fim da tela, e a próxima desliza por cima.
+      if (cel && painel.offsetHeight > window.innerHeight * 1.05) {
+        painel.style.position = 'sticky';
+        painel.style.top = 'calc(100% - ' + painel.offsetHeight + 'px)';
+        painel.classList.add('cola');
+      } else {
+        pinST[i] = ScrollTrigger.create({
+          trigger: painel,
+          start: function () { return alta() ? 'bottom bottom' : 'top top'; },
+          endTrigger: prox, end: 'top top',
+          pin: true, pinSpacing: false, invalidateOnRefresh: true, refreshPriority: -2 * i
+        });
+      }
       gsap.to(painel, {
-        scale: escala, borderRadius: raio, opacity: 0.45, ease: 'none',
+        scale: escala, borderRadius: raio, ease: 'none',
+        // celular: escurece com filtro (sem transparência, senão as seções coladas por baixo aparecem); PC: opacidade sobre o fundo escuro
+        opacity: cel ? 1 : 0.45, filter: cel ? 'brightness(0.5)' : 'none',
         transformOrigin: function () { return '50% ' + (alta() ? painel.offsetHeight - window.innerHeight / 2 : painel.offsetHeight / 2) + 'px'; },
         scrollTrigger: { trigger: prox, start: 'top bottom', end: 'top top', scrub: true, invalidateOnRefresh: true, refreshPriority: -2 * i - 1 }
       });
     });
+
+    // Celular: mantém o "top" do sticky certo quando a altura da seção muda (fontes, imagens, medidas).
+    var coladas = lista.filter(function (p) { return p.classList.contains('cola'); });
+    function ajustaCola() { coladas.forEach(function (p) { p.style.top = 'calc(100% - ' + p.offsetHeight + 'px)'; }); }
+    if (coladas.length) {
+      ScrollTrigger.addEventListener('refreshInit', ajustaCola);
+      // o que vem depois das seções grudadas precisa ficar por cima delas
+      Array.prototype.slice.call(document.body.children).forEach(function (el) {
+        if ((el.tagName === 'SECTION' || el.tagName === 'FOOTER') && !el.hasAttribute('data-panel') && el.id !== 'mosaico') { el.style.position = el.style.position || 'relative'; el.style.zIndex = '40'; el.classList.add('acima'); }
+      });
+    }
 
     // Mosaico: 4 → 16 → 64 figuras, preso na tela durante a rolagem.
     if (mosaico && niveis.length === 3) {
@@ -212,19 +231,27 @@
     }
     document.addEventListener('click', aoClicar);
 
-    return function () { document.removeEventListener('click', aoClicar); ScrollTrigger.getAll().forEach(function (t) { t.kill(); }); };
+    return function () {
+      document.removeEventListener('click', aoClicar);
+      ScrollTrigger.removeEventListener('refreshInit', ajustaCola);
+      coladas.forEach(function (p) { p.style.position = ''; p.style.top = ''; p.classList.remove('cola'); });
+      Array.prototype.slice.call(document.querySelectorAll('.acima')).forEach(function (el) { el.style.position = ''; el.style.zIndex = ''; el.classList.remove('acima'); }); ScrollTrigger.getAll().forEach(function (t) { t.kill(); }); };
   });
 
-  // Barra de compra (celular): visível depois da primeira tela, escondida na seção de edições.
+  // Barra fixa (celular): aparece depois da primeira tela e some nas seções listadas em data-oculta
+  // (ids separados por vírgula) e durante o mosaico.
   (function () {
-    var barra = document.getElementById('barra-compra'), ed = document.getElementById('edicoes'), mos = document.getElementById('mosaico');
-    if (!barra || !ed) return;
+    var barra = document.getElementById('barra-compra');
+    if (!barra) return;
+    var ocultar = (barra.getAttribute('data-oculta') || '').split(',').map(function (id) { return document.getElementById(id.trim()); }).filter(Boolean);
+    var mos = document.getElementById('mosaico');
     function atualiza() {
-      var r = ed.getBoundingClientRect(), vh = window.innerHeight;
-      var naOferta = r.top < vh * 0.8 && r.bottom > 0;
-      var noMosaico = false;
-      if (mos) { var m = mos.getBoundingClientRect(); noMosaico = m.top < vh * 0.5 && m.bottom > vh * 0.5; }
-      barra.classList.toggle('on', window.scrollY > vh * 0.9 && !naOferta && !noMosaico);
+      var vh = window.innerHeight;
+      // seção que está de fato à vista no meio da tela (funciona com seções empilhadas/coladas)
+      var alvo = document.elementFromPoint(window.innerWidth / 2, vh * 0.4);
+      var sec = alvo && alvo.closest ? alvo.closest('section, footer') : null;
+      var esconde = !!sec && (ocultar.indexOf(sec) !== -1 || sec === mos);
+      barra.classList.toggle('on', window.scrollY > vh * 0.9 && !esconde);
     }
     window.addEventListener('scroll', atualiza, { passive: true });
     window.addEventListener('resize', atualiza);
