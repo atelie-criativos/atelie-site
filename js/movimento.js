@@ -119,6 +119,8 @@
       painel.style.zIndex = String(10 + i);
       var prox = lista[i + 1];
       if (!prox || painel === mosaico || painel.getAttribute('data-panel') === 'livre') return;
+      // No celular, seções mais altas que a tela não ficam presas (o "pin" de seção alta dá tranco no toque); rolam normalmente.
+      if (cel && painel.offsetHeight > window.innerHeight * 1.2) return;
       var alta = function () { return painel.offsetHeight > window.innerHeight; };
       pinST[i] = ScrollTrigger.create({
         trigger: painel,
@@ -215,12 +217,14 @@
 
   // Barra de compra (celular): visível depois da primeira tela, escondida na seção de edições.
   (function () {
-    var barra = document.getElementById('barra-compra'), ed = document.getElementById('edicoes');
+    var barra = document.getElementById('barra-compra'), ed = document.getElementById('edicoes'), mos = document.getElementById('mosaico');
     if (!barra || !ed) return;
     function atualiza() {
       var r = ed.getBoundingClientRect(), vh = window.innerHeight;
       var naOferta = r.top < vh * 0.8 && r.bottom > 0;
-      barra.classList.toggle('on', window.scrollY > vh * 0.9 && !naOferta);
+      var noMosaico = false;
+      if (mos) { var m = mos.getBoundingClientRect(); noMosaico = m.top < vh * 0.5 && m.bottom > vh * 0.5; }
+      barra.classList.toggle('on', window.scrollY > vh * 0.9 && !naOferta && !noMosaico);
     }
     window.addEventListener('scroll', atualiza, { passive: true });
     window.addEventListener('resize', atualiza);

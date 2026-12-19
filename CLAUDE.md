@@ -21,9 +21,9 @@ Não há build nem framework: são páginas HTML estáticas. Cada mudança na `m
 
 ## Preços e links vigentes (só mudar com confirmação do dono)
 
-- *Tem cabimento?* na UICLAP: R$77,94, link `https://loja.uiclap.com/titulo/ua236056/`.
-- *Tem cabimento?* em Kindle: R$24,99. A KDP pode definir outro valor (possivelmente R$31,77). Não alterar sem confirmação.
-- Links ainda não informados ficam como `href="#"`: Kindle e Amazon impresso de *Tem cabimento?*, Kindle do Manual.
+- *Tem cabimento?* impresso na UICLAP (miolo em escala de cinza; avisar na página): R$79,90, link `https://loja.uiclap.com/titulo/ua236056/`.
+- *Tem cabimento?* digital (cores) na Eduzz: R$59,90. Link da Eduzz ainda não informado.
+- Links ainda não informados ficam como `href="#"`: Eduzz de *Tem cabimento?*, Kindle do Manual.
 
 ## Fluxo de trabalho
 
@@ -40,6 +40,4 @@ Não há build nem framework: são páginas HTML estáticas. Cada mudança na `m
 
 ## Pendências conhecidas
 
-- A FAQ de *Tem cabimento?* diz que a UICLAP é mais barata que a Amazon. Confirmar o preço da Amazon antes de manter essa frase.
-- Os cartões de preço e a faixa de glossário citam o "Dicionário de Presepadas". Confirmar se o glossário existe no livro.
 - A imagem da quarta capa do Manual cita "Rede Federal de Ensino" (não nomeia o IFS). Decisão do dono pendente.
