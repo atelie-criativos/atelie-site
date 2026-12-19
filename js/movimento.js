@@ -146,6 +146,9 @@
         ? { opacity: 1, filter: 'none', boxShadow: '0 0 0 1px rgba(255,255,255,0.22), 0 24px 60px rgba(0,0,0,0.6)' }
         // celular: escurece com filtro (sem transparência, senão as seções coladas por baixo aparecem); PC: opacidade sobre o fundo escuro
         : { opacity: cel ? 1 : 0.45, filter: cel ? 'brightness(0.5)' : 'none' };
+      // estado inicial explícito: sem isso o GSAP interpola "none" a partir de brightness(0) e a seção começa preta
+      gsap.set(painel, escura ? { boxShadow: '0 0 0 1px rgba(255,255,255,0), 0 24px 60px rgba(0,0,0,0)' }
+                              : (cel ? { filter: 'brightness(1)' } : {}));
       gsap.to(painel, Object.assign({
         scale: escala, borderRadius: raio, ease: 'none',
         transformOrigin: function () { return '50% ' + (alta() ? painel.offsetHeight - window.innerHeight / 2 : painel.offsetHeight / 2) + 'px'; },

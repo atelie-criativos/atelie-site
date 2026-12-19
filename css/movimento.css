@@ -72,7 +72,6 @@
   .barra-compra.on{transform:none}
   .barra-compra-info{display:flex;flex-direction:column;line-height:1.2;color:#fff;font-size:14px;white-space:nowrap}
   .barra-compra-info span{font-size:12px;opacity:.7}
-  .barra-compra-info{min-width:0}
   .barra-compra .btn{padding:12px 14px;white-space:nowrap;font-size:13px}
   body{padding-bottom:76px}
 }
