@@ -1353,6 +1353,17 @@
     }
 
   </style>
+  <script>
+    (function () {
+      var d = document.documentElement;
+      d.classList.add('js');
+      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        d.classList.add("tw", "motion");
+        setTimeout(function () { d.classList.remove('tw'); }, 6000); // garantia: nunca deixa o título escondido
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="css/movimento.css">
 </head>
 <body>
 
@@ -1392,7 +1403,7 @@
     <div class="wrap hero-grid">
       <div>
         <span class="tag hero-badge">Ateliê Produções · Publicação Oficial</span>
-        <h1 class="display">Você vai construir a casa dos seus sonhos.<br><span>Não deixe virar presepada.</span></h1>
+        <h1 class="display" data-typewriter="auto">Você vai construir a casa dos seus sonhos.<br><span>Não deixe virar presepada.</span></h1>
         <p class="hero-lead">
           O guia definitivo, direto e ilustrado para quem vai <strong>financiar, projetar, construir ou reformar</strong> sem queimar dinheiro em decisões erradas, atrasos de cronograma ou dor de cabeça no canteiro.
         </p>
@@ -1417,7 +1428,7 @@
     </div>
   </section>
 
-<section id="a-dor" class="pain">
+<section id="a-dor" class="pain" data-panel>
     <div class="wrap-narrow">
       <span class="tag" style="color: var(--muted);">A realidade que ninguém te conta antes de abrir a vala</span>
       <h2 class="display">Você passou anos juntando dinheiro. Vai entregar tudo no achismo?</h2>
@@ -1457,10 +1468,10 @@
   <!-- ============================================================
        3. O QUE VOCÊ VAI CONSEGUIR FAZER COM O MANUAL EM MÃOS
        ============================================================ -->
-  <section class="outcomes">
+  <section class="outcomes" data-panel>
     <div class="wrap">
       <span class="tag" style="color: var(--muted);">Na prática, dentro do canteiro</span>
-      <h2 class="display">O que muda quando você entra na obra com esse livro debaixo do braço</h2>
+      <h2 class="display" data-typewriter>O que muda quando você entra na obra com esse livro debaixo do braço</h2>
 
       <div class="outcomes-grid">
         <div class="outcome-item">
@@ -1498,7 +1509,7 @@
   <!-- ============================================================
        4. JORNADA EM 4 MÓDULOS (TEXTO SINTÉTICO POR OBJETIVO)
        ============================================================ -->
-  <section id="conteudo" class="modules">
+  <section id="conteudo" class="modules" data-panel>
     <div class="wrap">
       <span class="tag tag-yellow">Por dentro do livro · 4 Módulos · 20 Capítulos · 186 Páginas</span>
       <h2 class="display">Do financiamento à limpeza pós-obra, sem presepada</h2>
@@ -1566,9 +1577,21 @@
   </section>
 
   <!-- ============================================================
+       INTERLÚDIO: mosaico de figuras (4 → 16 → 64) enquanto a página rola
+       ============================================================ -->
+  <section class="mosaico" id="mosaico" aria-label="Ilustrações do livro">
+    <div class="mosaico-stage"></div>
+    <div class="mosaico-legenda" aria-hidden="true">
+      <span class="tag" style="color: var(--yellow);">Miolo ilustrado</span>
+      <h2 class="display" data-typewriter="manual">Capítulos <span>ricamente ilustrados.</span></h2>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
        5. POR DENTRO DAS PÁGINAS + MATERIAL COMPLEMENTAR EM VÍDEO
        ============================================================ -->
-  <section id="paginas" class="inside">
+  <section id="paginas" class="inside" data-panel>
     <div class="wrap">
       <span class="tag" style="color: var(--muted);">Espie o miolo real · Clique em qualquer página para ampliar</span>
       <h2 class="display">Nada de paredão de texto chato. É manual ilustrado de combate.</h2>
@@ -1620,7 +1643,7 @@
         </div>
 
         <div class="preview-card wide">
-          <div class="preview-slot" data-zoom-src="imagens/tem-cabimento-checklist-cap13.jpg" data-zoom-alt="Checklist do Capítulo 13: antes de comprar as esquadrias">
+          <div class="preview-slot sem-moldura" style="padding:14px" data-zoom-src="imagens/tem-cabimento-checklist-cap13.jpg" data-zoom-alt="Checklist do Capítulo 13: antes de comprar as esquadrias">
             <img src="imagens/tem-cabimento-checklist-cap13.jpg" alt="Checklist do Capítulo 13: antes de comprar as esquadrias" loading="lazy">
             <span class="zoom-hint">Ampliar +</span>
           </div>
@@ -1645,7 +1668,7 @@
           <ul>
             <li>1 vídeo de abertura apresentando o livro e o autor</li>
             <li>20 vídeos complementares — um para cada capítulo da obra</li>
-            <li>Acesso direto via QR Code impresso no livro (ou link no Kindle)</li>
+            <li>Acesso direto via QR Code impresso no livro (ou link na edição digital)</li>
             <li>Consulte no celular antes de fechar compra ou conversar no canteiro</li>
           </ul>
         </div>
@@ -1656,7 +1679,7 @@
   <!-- ============================================================
        6. PARA QUEM É / NÃO É + QUEBRA DE OBJEÇÕES (ANTES DO PREÇO)
        ============================================================ -->
-  <section class="qualification">
+  <section class="qualification" data-panel>
     <div class="wrap qual-grid">
       <div class="qual-box">
         <span class="tag" style="color: var(--muted);">Alinhamento de expectativa</span>
@@ -1679,7 +1702,7 @@
     </div>
   </section>
 
-  <section id="duvidas" class="faq">
+  <section id="duvidas" class="faq" data-panel="livre">
     <div class="wrap-narrow">
       <span class="tag" style="color: var(--muted);">Sem letra miúda</span>
       <h2 class="display">Antes de escolher sua edição, tire suas dúvidas</h2>
@@ -1697,12 +1720,12 @@
 
         <details>
           <summary>Como funciona o acesso aos 21 conteúdos complementares em vídeo?</summary>
-          <p>Logo na introdução do livro você encontra o QR Code e o endereço do portal exclusivo da obra. Basta apontar a câmera do celular (ou clicar no link, na edição Kindle) para assistir ao vídeo de abertura e aos 20 vídeos correspondentes a cada capítulo.</p>
+          <p>Logo na introdução do livro você encontra o QR Code e o endereço do portal exclusivo da obra. Basta apontar a câmera do celular (ou clicar no link, na edição digital) para assistir ao vídeo de abertura e aos 20 vídeos correspondentes a cada capítulo.</p>
         </details>
 
         <details>
-          <summary>Onde a compra é feita e qual a diferença entre UICLAP e Amazon?</summary>
-          <p>Todas as vendas são processadas diretamente pelas plataformas oficiais da UICLAP e da Amazon. A edição física vendida na UICLAP e na Amazon é rigorosamente o mesmo livro (186 páginas, 15,5 × 23 cm, papel creme Pólen/Avena 80g). Na loja da UICLAP o preço de capa é menor por não incluir a taxa adicional de marketplace.</p>
+          <summary>Onde a compra é feita e qual a diferença entre a edição impressa e a digital?</summary>
+          <p>A edição física é vendida na UICLAP (186 páginas, 15,5 × 23 cm, papel creme Pólen/Avena 80g) e o miolo é impresso em escala de cinza. A edição digital é vendida na Eduzz e traz o miolo todo em cores. O conteúdo dos 20 capítulos é o mesmo nas duas.</p>
         </details>
       </div>
     </div>
@@ -1711,7 +1734,7 @@
   <!-- ============================================================
        7. A FACADA (OFERTA & ESCOLHA DA EDIÇÃO)
        ============================================================ -->
-  <section id="edicoes" class="offer">
+  <section id="edicoes" class="offer" data-panel>
     <div class="wrap">
       <div class="offer-header">
         <span class="tag">Escolha seu formato · Compra oficial nas plataformas</span>
@@ -1724,50 +1747,35 @@
       <div class="pricing-grid">
         <!-- CARD 1: UICLAP (DESTAQUE) -->
         <div class="price-card featured">
-          <span class="tag featured-ribbon">Menor preço no impresso</span>
+          <span class="tag featured-ribbon">Edição impressa</span>
           <span class="tag tag-channel">Impresso · Loja UICLAP</span>
           <h3 class="display">Edição Física (UICLAP)</h3>
-          <div class="price-value"><small>R$</small>77,94</div>
-          <p class="price-desc">A edição impressa oficial para levar para o canteiro, rabiscar na bancada e consultar em cada reunião de obra. Compra direta pelo site da UICLAP com entrega em todo o Brasil.</p>
+          <div class="price-value"><small>R$</small>79,90</div>
+          <p class="price-desc">A edição impressa oficial para levar para o canteiro, rabiscar na bancada e consultar em cada reunião de obra. Compra direta pelo site da UICLAP com entrega em todo o Brasil. <strong>Atenção: nesta edição o miolo é impresso em escala de cinza.</strong></p>
           <ul class="spec-list">
             <li>186 páginas em papel creme Pólen/Avena 80g</li>
-            <li>Formato 15,5 × 23 cm, ricamente ilustrado</li>
+            <li>Formato 15,5 × 23 cm, ricamente ilustrado (miolo em escala de cinza)</li>
             <li>Acesso aos 21 conteúdos complementares em vídeo via QR Code</li>
-            <li>Glossário Técnico: Dicionário de Presepadas</li>
+            <li>Glossário técnico</li>
           </ul>
           <a href="https://loja.uiclap.com/titulo/ua236056/" target="_blank" rel="noopener" class="btn">Comprar na UICLAP →</a>
         </div>
 
         <!-- CARD 2: KINDLE -->
         <div class="price-card">
-          <span class="tag tag-channel">Digital · Amazon Kindle</span>
-          <h3 class="display">E-book Kindle</h3>
-          <div class="price-value"><small>R$</small>24,99</div>
-          <p class="price-desc">Versão digital completa com entrega imediata para ler no Kindle, celular, tablet ou computador. Ideal para começar a planejar sua obra hoje mesmo.</p>
+          <span class="tag tag-channel">Digital · Eduzz</span>
+          <h3 class="display">Edição Digital</h3>
+          <div class="price-value"><small>R$</small>59,90</div>
+          <p class="price-desc">Versão digital completa, <strong>com o miolo todo em cores</strong>, com entrega imediata para ler no celular, tablet ou computador. Ideal para começar a planejar sua obra hoje mesmo.</p>
           <ul class="spec-list">
             <li>Conteúdo integral dos 4 módulos e 20 capítulos</li>
-            <li>Leitura instantânea no app Kindle ou aparelho</li>
+            <li>Miolo ilustrado em cores</li>
+            <li>Leitura instantânea no celular, tablet ou computador</li>
             <li>Links diretos para os 21 conteúdos complementares em vídeo</li>
-            <li>Glossário Técnico: Dicionário de Presepadas</li>
+            <li>Glossário técnico</li>
           </ul>
-          <!-- COLOQUE O LINK DO KINDLE NO HREF ABAIXO -->
-          <a href="#" class="btn btn-on-dark">Garantir no Kindle →</a>
-        </div>
-
-        <!-- CARD 3: AMAZON IMPRESSO (POR ÚLTIMO, SEM PREÇO NUMÉRICO POR HORA) -->
-        <div class="price-card">
-          <span class="tag tag-channel">Impresso · Marketplace Amazon</span>
-          <h3 class="display">Edição Física (Amazon)</h3>
-          <div class="price-alt">Disponível na Amazon Brasil</div>
-          <p class="price-desc">A mesma edição impressa em papel creme 80g, disponível também pelo catálogo da Amazon para quem prefere concentrar seus pedidos por lá.</p>
-          <ul class="spec-list">
-            <li>Mesma edição física de 186 páginas (15,5 × 23 cm)</li>
-            <li>Papel creme Pólen/Avena 80g e miolo ilustrado</li>
-            <li>Acesso aos 21 conteúdos complementares em vídeo via QR Code</li>
-            <li>Compra e envio via plataforma Amazon</li>
-          </ul>
-          <!-- COLOQUE O LINK DA AMAZON IMPRESSO NO HREF ABAIXO -->
-          <a href="#" class="btn btn-outline" style="color:#FFFFFF; border-color:#FFFFFF;">Ver na Amazon →</a>
+          <!-- COLOQUE O LINK DA EDUZZ NO HREF ABAIXO -->
+          <a href="#" class="btn btn-on-dark">Comprar na Eduzz →</a>
         </div>
       </div>
     </div>
@@ -1776,7 +1784,7 @@
   <!-- ============================================================
        8. AUTOR (SEM MENÇÃO A INSTITUIÇÕES FEDERAIS)
        ============================================================ -->
-  <section id="autor" class="author">
+  <section id="autor" class="author" data-panel>
     <div class="wrap author-grid">
       <!-- FOTO OFICIAL DO AUTOR (embutida para prévia direta; em produção, pode apontar para /assets/img/pablo-sousa.jpg) -->
       <div class="author-photo">
@@ -1882,5 +1890,15 @@
 
   </script>
 
+  
+  <!-- Barra de compra fixa (só no celular; aparece depois da primeira tela e some na seção de edições) -->
+  <div class="barra-compra" id="barra-compra" aria-hidden="true">
+    <div class="barra-compra-info"><strong>Tem cabimento?</strong><span>a partir de R$59,90</span></div>
+    <a href="#edicoes" class="btn" tabindex="-1">Escolher edição</a>
+  </div>
+
+<script src="vendor/gsap/gsap.min.js"></script>
+  <script src="vendor/gsap/ScrollTrigger.min.js"></script>
+  <script src="js/movimento.js"></script>
 </body>
 </html>
