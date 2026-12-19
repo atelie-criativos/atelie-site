@@ -114,6 +114,12 @@
     var mosaico = document.getElementById('mosaico');
     var pinST = [], mosaicoST = null;
 
+    function ehEscura(el) {
+      var m = (getComputedStyle(el).backgroundColor || '').match(/[\d.]+/g);
+      if (!m || m.length < 3) return false;
+      return (0.2126 * m[0] + 0.7152 * m[1] + 0.0722 * m[2]) < 70;
+    }
+
     // Cada seção fica presa quando termina de ser lida e encolhe enquanto a próxima sobe por cima.
     lista.forEach(function (painel, i) {
       painel.style.zIndex = String(10 + i);
@@ -134,13 +140,17 @@
           pin: true, pinSpacing: false, invalidateOnRefresh: true, refreshPriority: -2 * i
         });
       }
-      gsap.to(painel, {
-        scale: escala, borderRadius: raio, ease: 'none',
+      // Seção escura não pode "apagar" sobre o fundo escuro: mantém o brilho, só encolhe, arredonda e ganha um filete de luz.
+      var escura = ehEscura(painel);
+      var alvoVisual = escura
+        ? { opacity: 1, filter: 'none', boxShadow: '0 0 0 1px rgba(255,255,255,0.22), 0 24px 60px rgba(0,0,0,0.6)' }
         // celular: escurece com filtro (sem transparência, senão as seções coladas por baixo aparecem); PC: opacidade sobre o fundo escuro
-        opacity: cel ? 1 : 0.45, filter: cel ? 'brightness(0.5)' : 'none',
+        : { opacity: cel ? 1 : 0.45, filter: cel ? 'brightness(0.5)' : 'none' };
+      gsap.to(painel, Object.assign({
+        scale: escala, borderRadius: raio, ease: 'none',
         transformOrigin: function () { return '50% ' + (alta() ? painel.offsetHeight - window.innerHeight / 2 : painel.offsetHeight / 2) + 'px'; },
         scrollTrigger: { trigger: prox, start: 'top bottom', end: 'top top', scrub: true, invalidateOnRefresh: true, refreshPriority: -2 * i - 1 }
-      });
+      }, alvoVisual));
     });
 
     // Celular: mantém o "top" do sticky certo quando a altura da seção muda (fontes, imagens, medidas).
