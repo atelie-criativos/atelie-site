@@ -206,15 +206,23 @@
       io.observe(t.el);
     });
 
-    // Revelar ao rolar (home): títulos, blocos e grupos entram suavemente, uma vez, sem prender nem escurecer nada.
+    // Revelar ao rolar (home): ao descer, os blocos sobem e aparecem; ao subir de volta, retraem para baixo (mais rápido).
+    function revela(alvo, de, ini) {
+      var tw = gsap.from(alvo, Object.assign({ opacity: 0, ease: 'power3.out', paused: true }, de));
+      ScrollTrigger.create({
+        trigger: ini, start: 'top 90%',
+        onEnter: function () { tw.timeScale(1).play(); },
+        onLeaveBack: function () { tw.timeScale(2.5).reverse(); }
+      });
+    }
     gsap.utils.toArray('[data-revela] h2.display:not([data-typewriter])').forEach(function (h) {
-      gsap.from(h, { y: 30, opacity: 0, duration: 0.7, ease: 'power3.out', scrollTrigger: { trigger: h, start: 'top 90%', once: true } });
+      revela(h, { y: 30, duration: 0.7 }, h);
     });
     gsap.utils.toArray('[data-revela-item]').forEach(function (el) {
-      gsap.from(el, { y: 44, opacity: 0, duration: 0.8, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 90%', once: true } });
+      revela(el, { y: 44, duration: 0.8 }, el);
     });
     gsap.utils.toArray('[data-revela-grupo]').forEach(function (g) {
-      gsap.from(g.children, { y: 40, opacity: 0, duration: 0.7, ease: 'power3.out', stagger: 0.12, scrollTrigger: { trigger: g, start: 'top 90%', once: true } });
+      revela(g.children, { y: 40, duration: 0.7, stagger: 0.12 }, g);
     });
 
     // Títulos sobem suavemente ao entrar (uma vez).
