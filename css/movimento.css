@@ -79,3 +79,9 @@
 /* Duas edições: impressa (UICLAP) e digital (Eduzz) */
 .pricing-grid{grid-template-columns:repeat(2,minmax(0,1fr));max-width:980px;margin-left:auto;margin-right:auto}
 @media (max-width:768px){.pricing-grid{grid-template-columns:1fr}}
+
+/* Home: realce suave ao passar o mouse (sem mover o bloco, para não brigar com a animação de entrada) */
+@media (hover: hover) {
+  [data-revela] .shelf-card, [data-revela] .future-card, [data-revela] .format-box, [data-revela] .principle-item { transition: box-shadow .25s ease; }
+  [data-revela] .shelf-card:hover, [data-revela] .future-card:hover { box-shadow: 0 10px 28px rgba(0,0,0,.14); }
+}
