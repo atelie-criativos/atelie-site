@@ -22,8 +22,8 @@ Não há build nem framework: são páginas HTML estáticas. Cada mudança na `m
 ## Preços e links vigentes (só mudar com confirmação do dono)
 
 - *Tem cabimento?* impresso na UICLAP (miolo em escala de cinza; avisar na página): R$79,90, link `https://loja.uiclap.com/titulo/ua236056/`.
-- *Tem cabimento?* digital (cores) na Eduzz: R$59,90. Link da Eduzz ainda não informado.
-- Links ainda não informados ficam como `href="#"`: Eduzz de *Tem cabimento?*, Kindle do Manual.
+- *Tem cabimento?* digital (cores) na Eduzz: R$59,90, link `https://chk.eduzz.com/E9OGP52KWB`.
+- *Manual de Expressão Gráfica, Vol. I* digital (Eduzz): preço e link ainda não informados; o botão da página fica como "Em breve na Eduzz" (sem link morto).
 
 ## Fluxo de trabalho
 
